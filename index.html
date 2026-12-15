@@ -1,65 +1,2119 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>즐거운 한글날 계기교육</title>
-    <!-- Tailwind CSS (버튼과 화면을 예쁘게 꾸며주는 도구) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 둥글고 귀여운 느낌의 폰트 (Jua) 적용 -->
-    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
-    
-    <style>
-        body { 
-            font-family: 'Jua', sans-serif; 
-            background-color: #FDF5E6; /* 따뜻한 상아색 배경 */
-            user-select: none;
-            -webkit-user-select: none;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>새학기 우리 반 자기소개 포토부스</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Jua (제목/포인트) & Noto Sans KR (본문/가독성) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+            jua: ['"Jua"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFFDF7',
+            peach: '#FFE8D6',
+            blossom: '#FFD6E0',
+            mint: '#D8F3DC',
+            skysoft: '#E0F2FE',
+          }
         }
-        
-        /* 버튼을 눌렀을 때 쏙 들어가는 느낌을 주는 애니메이션 */
-        .card-btn {
-            transition: transform 0.1s ease, box-shadow 0.1s ease;
-        }
-        .card-btn:active {
-            transform: scale(0.95);
-        }
-    </style>
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFDF7;
+      background-image: radial-gradient(#FFE5EC 1.5px, transparent 1.5px), radial-gradient(#E0F2FE 1.5px, #FFFDF7 1.5px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+      font-family: 'Noto Sans KR', sans-serif;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    input, textarea, select {
+      user-select: text;
+    }
+
+    /* 카메라 좌우 반전 */
+    .mirror-x {
+      transform: scaleX(-1);
+    }
+
+    /* 셔터 플래시 애니메이션 */
+    @keyframes flashAnim {
+      0% { opacity: 0.95; }
+      100% { opacity: 0; }
+    }
+    .flash-active {
+      animation: flashAnim 0.45s ease-out forwards;
+    }
+
+    /* 카운트다운 팝 애니메이션 */
+    @keyframes popScale {
+      0% { transform: scale(0.4); opacity: 0; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .countdown-pop {
+      animation: popScale 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    /* 커스텀 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5F7;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FBCFE8;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F472B6;
+    }
+
+    /* 포토 프레임 오버레이 스타일 */
+    .frame-basic {
+      border: 8px solid #ffffff;
+      box-shadow: inset 0 0 0 3px #E2E8F0;
+    }
+    .frame-blossom {
+      border: 12px solid #FFD6E0;
+      box-shadow: inset 0 0 0 4px #FFFFFF;
+    }
+    .frame-polaroid {
+      border-top: 14px solid #ffffff;
+      border-left: 14px solid #ffffff;
+      border-right: 14px solid #ffffff;
+      border-bottom: 52px solid #ffffff;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+  </style>
 </head>
-<body class="w-screen h-screen flex flex-col items-center justify-center p-4">
-    
-    <h1 class="text-6xl md:text-7xl text-blue-900 mb-10 drop-shadow-sm text-center">
-        🎉 즐거운 한글날 놀이 🎉
-    </h1>
-    
-    <!-- 2x2 바둑판 배열로 큼직한 버튼 4개 배치 -->
-    <div class="grid grid-cols-2 gap-6 w-full max-w-5xl h-[60vh]">
-        
-        <!-- 1. 한글 꾸미기 (한글날.html) -->
-        <a href="한글날.html" class="card-btn flex flex-col items-center justify-center bg-white rounded-[3rem] p-4 shadow-lg border-b-8 border-blue-200 hover:bg-blue-50 text-decoration-none">
-            <span class="text-[6rem] mb-2 drop-shadow-md">🎨</span>
-            <span class="text-4xl md:text-5xl text-gray-800">1. 한글 꾸미기</span>
-        </a>
-        
-        <!-- 2. 화면 닦기 (한글날2_2.html) -->
-        <a href="한글날2_2.html" class="card-btn flex flex-col items-center justify-center bg-white rounded-[3rem] p-4 shadow-lg border-b-8 border-green-200 hover:bg-green-50 text-decoration-none">
-            <span class="text-[6rem] mb-2 drop-shadow-md">🧽</span>
-            <span class="text-4xl md:text-5xl text-gray-800">2. 화면 닦기</span>
-        </a>
+<body class="min-h-screen text-slate-800 flex flex-col">
 
-        <!-- 3. 그림자 맞추기 (한글날3_2.html) -->
-        <a href="한글날3_2.html" class="card-btn flex flex-col items-center justify-center bg-white rounded-[3rem] p-4 shadow-lg border-b-8 border-orange-200 hover:bg-orange-50 text-decoration-none">
-            <span class="text-[6rem] mb-2 drop-shadow-md">🧩</span>
-            <span class="text-4xl md:text-5xl text-gray-800">3. 짝 맞추기</span>
-        </a>
+  <!-- ==================== 상단 헤더 ==================== -->
+  <header class="bg-white/90 backdrop-blur-md border-b-2 border-pink-100 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- 앱 제목 -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-400 to-orange-300 flex items-center justify-center text-2xl shadow-md text-white">
+          📸
+        </div>
+        <div>
+          <h1 class="font-jua text-2xl sm:text-3xl text-slate-800 tracking-wide leading-tight">
+            새학기 우리 반 자기소개 포토부스
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium hidden sm:block">
+            친구와 함께 찰칵! 나를 멋지게 소개해 보아요
+          </p>
+        </div>
+      </div>
 
-        <!-- 4. 선 긋기 (한글날4_2.html) -->
-        <a href="한글날4_2.html" class="card-btn flex flex-col items-center justify-center bg-white rounded-[3rem] p-4 shadow-lg border-b-8 border-pink-200 hover:bg-pink-50 text-decoration-none">
-            <span class="text-[6rem] mb-2 drop-shadow-md">🖍️</span>
-            <span class="text-4xl md:text-5xl text-gray-800">4. 길 찾기</span>
-        </a>
-
+      <!-- 우측: 교사 메뉴 토글 버튼만 깔끔하게 배치 -->
+      <button id="btnToggleTeacherMenu" type="button" aria-expanded="false"
+        class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-xs sm:text-sm transition border border-slate-300 shadow-sm">
+        <span>👩‍🏫</span>
+        <span>교사 메뉴</span>
+        <span id="teacherMenuArrow" class="text-[11px] text-slate-500">▼</span>
+      </button>
     </div>
 
+    <!-- ==================== 교사용 전용 관리 패널 (기본 접힘) ==================== -->
+    <div id="teacherMenuPanel" class="hidden bg-slate-800 text-slate-100 border-t border-slate-700 shadow-inner">
+      <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+          <span class="text-xs sm:text-sm font-bold text-slate-300 flex items-center gap-1.5">
+            <span>👩‍🏫</span> 교사용 관리 메뉴 <span class="text-slate-400 font-normal">(학생이 실수로 누르지 않도록 분리된 영역입니다)</span>
+          </span>
+          <button id="btnCloseTeacherMenu" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold">
+            접기 ▲
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- 그룹 1: 학급·진행 -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">학급·진행</span>
+            <button id="btnOpenClassModal" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 active:scale-95 text-white font-bold text-xs sm:text-sm transition shadow-sm">
+              <span>⚙️</span>
+              <span>학급 설정</span>
+            </button>
+            <button id="btnOpenAlbumModal" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 active:scale-95 text-white font-bold text-xs sm:text-sm transition shadow-sm">
+              <span>📖</span>
+              <span>우리 반 앨범 (<span id="albumCountBadge">0</span>명)</span>
+            </button>
+            <button id="btnResetStudent" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-bold text-xs sm:text-sm transition shadow-sm">
+              <span>🔄</span>
+              <span>다음 친구 (초기화)</span>
+            </button>
+          </div>
+
+          <!-- 그룹 2: 저장 -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">저장</span>
+            <button id="btnDownloadPNG" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 active:scale-95 text-sky-200 font-bold text-xs sm:text-sm transition border border-slate-600">
+              <span>🖼️</span>
+              <span>카드로 저장 (PNG)</span>
+            </button>
+            <button id="btnSaveToAlbum" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 active:scale-95 text-amber-200 font-bold text-xs sm:text-sm transition border border-slate-600">
+              <span>📂</span>
+              <span>우리 반 앨범에 저장</span>
+            </button>
+          </div>
+
+          <!-- 그룹 3: 카메라·음성 설정 -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">카메라·음성</span>
+            <button id="btnToggleCamera" class="px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-100 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 border border-slate-600">
+              <span>📹</span> <span id="btnToggleCameraText">카메라 켜기</span>
+            </button>
+            <button id="btnMirrorToggle" class="px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-100 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 border border-slate-600">
+              <span>↔️</span> 좌우 반전
+            </button>
+            <button id="btnUploadPhotoSmall" class="px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-100 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 border border-slate-600">
+              <span>📁</span> 사진 불러오기
+            </button>
+            <select id="cameraSelect" class="max-w-[160px] px-2.5 py-2 rounded-xl bg-slate-900 border border-slate-600 text-slate-100 font-medium text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-pink-400">
+              <option value="">기본 카메라</option>
+            </select>
+            <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-600">
+              <button data-rate="0.75" class="tts-rate-btn px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white">🐢 천천히</button>
+              <button data-rate="1.0" class="tts-rate-btn px-2.5 py-1 rounded-lg text-xs font-bold transition bg-emerald-500 text-white shadow-sm">🐇 보통</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 시각적 3단계 진행 바 (스텝 네비게이션) ==================== -->
+    <div class="bg-gradient-to-r from-pink-50/80 via-cream to-sky-50/80 border-t border-pink-100">
+      <div class="max-w-4xl mx-auto px-4 py-2.5">
+        <nav class="grid grid-cols-3 gap-2 sm:gap-4" aria-label="활동 단계">
+          <button type="button" data-step="1" class="step-nav-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl font-jua text-base sm:text-xl transition shadow-sm border-2 bg-gradient-to-r from-pink-500 to-orange-400 text-white border-pink-400">
+            <span>📸</span>
+            <span>1. 사진 찍기</span>
+          </button>
+          <button type="button" data-step="2" class="step-nav-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl font-jua text-base sm:text-xl transition border-2 bg-white text-slate-500 border-slate-200 hover:border-pink-200 hover:text-slate-700">
+            <span>✏️</span>
+            <span>2. 내 정보 입력</span>
+          </button>
+          <button type="button" data-step="3" class="step-nav-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl font-jua text-base sm:text-xl transition border-2 bg-white text-slate-500 border-slate-200 hover:border-pink-200 hover:text-slate-700">
+            <span>🎤</span>
+            <span>3. 발표하기</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 메인 단계별 콘텐츠 영역 ==================== -->
+  <main class="flex-1 w-full mx-auto px-4 sm:px-6 py-5 flex flex-col justify-between gap-5">
+
+    <!-- ==================== [1단계 섹션]: 카메라 포토존 ==================== -->
+    <section id="stepSection1" class="step-section w-full max-w-4xl mx-auto flex flex-col gap-5">
+      <div class="bg-white rounded-3xl shadow-lg border-2 border-pink-100 p-4 sm:p-6 flex flex-col gap-4">
+        
+        <!-- 포즈 미션 바 -->
+        <div class="bg-gradient-to-r from-amber-50 via-pink-50 to-sky-50 rounded-2xl p-3 border border-pink-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-xl bg-pink-500 text-white font-jua text-sm sm:text-base shadow-sm">
+              포즈 미션
+            </span>
+            <span id="poseMissionText" class="font-jua text-xl sm:text-2xl text-slate-800">
+              ✌️ 브이하기
+            </span>
+          </div>
+          <button id="btnRandomPose" class="px-4 py-2 rounded-xl bg-white hover:bg-pink-100 active:scale-95 text-pink-600 font-bold text-sm sm:text-base border-2 border-pink-200 shadow-sm transition flex items-center gap-1.5">
+            <span>🎲</span>
+            <span>랜덤 뽑기</span>
+          </button>
+        </div>
+
+        <!-- 카메라/사진 뷰포트 -->
+        <div class="relative w-full aspect-[4/3] bg-slate-900 rounded-3xl overflow-hidden shadow-inner flex items-center justify-center">
+          
+          <!-- 실시간 비디오 -->
+          <video id="cameraVideo" autoplay playsinline muted class="w-full h-full object-cover mirror-x hidden"></video>
+          
+          <!-- 촬영된/불러온 사진 표시 -->
+          <img id="capturedPhotoImg" alt="촬영된 사진" class="w-full h-full object-cover hidden">
+
+          <!-- 카메라 대기/오류 안내 화면 -->
+          <div id="cameraPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-slate-800/95 text-white z-10">
+            <div class="text-5xl mb-3">📷</div>
+            <h3 id="cameraStatusTitle" class="font-jua text-2xl sm:text-3xl mb-2 text-amber-300">전자칠판 카메라를 켜주세요!</h3>
+            <p id="cameraStatusDesc" class="text-slate-300 text-sm sm:text-base max-w-md mb-5 leading-relaxed">
+              아래 <strong>[카메라 켜기]</strong> 버튼을 누르면 친구들과 함께 사진을 찍을 수 있어요.<br>
+              카메라가 없거나 권한이 차단된 경우 사진 파일을 불러올 수 있습니다.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button id="btnStartCameraBig" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 active:scale-95 text-white font-bold text-lg shadow-lg transition flex items-center gap-2">
+                <span>📹</span> 카메라 켜기
+              </button>
+              <button id="btnUploadPhotoBig" class="px-6 py-3 rounded-2xl bg-slate-700 hover:bg-slate-600 active:scale-95 text-white font-bold text-lg border border-slate-500 shadow-lg transition flex items-center gap-2">
+                <span>📁</span> 사진 파일 불러오기
+              </button>
+            </div>
+          </div>
+
+          <!-- 프레임 시각 오버레이 -->
+          <div id="frameOverlay" class="pointer-events-none absolute inset-0 z-20 transition-all duration-300 rounded-3xl frame-basic">
+            <!-- 벚꽃 프레임 장식 -->
+            <div id="blossomDeco" class="hidden absolute inset-0 pointer-events-none">
+              <span class="absolute top-2 left-3 text-3xl sm:text-4xl drop-shadow">🌸</span>
+              <span class="absolute top-2 right-3 text-3xl sm:text-4xl drop-shadow">🌸</span>
+              <span class="absolute bottom-2 left-3 text-3xl sm:text-4xl drop-shadow">🌷</span>
+              <span class="absolute bottom-2 right-3 text-3xl sm:text-4xl drop-shadow">🌼</span>
+              <div class="absolute top-3 left-1/2 -translate-x-1/2 bg-white/85 backdrop-blur-sm px-4 py-1 rounded-full text-pink-600 font-jua text-base sm:text-lg shadow">
+                ✨ 새학기 우리 반 ✨
+              </div>
+            </div>
+            <!-- 폴라로이드 하단 텍스트 -->
+            <div id="polaroidDeco" class="hidden absolute -bottom-11 left-0 right-0 text-center font-jua text-slate-600 text-xl tracking-wider">
+              📸 우리 반 소중한 추억
+            </div>
+          </div>
+
+          <!-- 대형 카운트다운 오버레이 -->
+          <div id="countdownOverlay" class="hidden absolute inset-0 z-30 bg-black/30 flex items-center justify-center pointer-events-none">
+            <span id="countdownNumber" class="font-jua text-9xl sm:text-[11rem] text-white drop-shadow-[0_8px_16px_rgba(0,0,0,0.6)]">3</span>
+          </div>
+
+          <!-- 셔터 플래시 오버레이 -->
+          <div id="shutterFlash" class="hidden absolute inset-0 z-40 bg-white pointer-events-none"></div>
+
+          <!-- 촬영 완료 후 다시 찍기 플로팅 버튼 -->
+          <button id="btnRetakeOverlay" class="hidden absolute top-4 right-4 z-30 px-4 py-2.5 rounded-2xl bg-slate-900/80 hover:bg-slate-900 text-white font-bold text-sm sm:text-base backdrop-blur-md shadow-lg border border-white/20 transition active:scale-95 flex items-center gap-1.5">
+            <span>🔄</span> 다시 찍기
+          </button>
+        </div>
+
+        <!-- 숨겨진 파일 입력 & 캡처용 캔버스 -->
+        <input type="file" id="photoFileInput" accept="image/*" class="hidden">
+        <canvas id="captureCanvas" class="hidden"></canvas>
+
+        <!-- 촬영 컨트롤 바 (타이머 + 촬영 버튼 + 프레임 선택) -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+          <!-- 타이머 선택 -->
+          <div class="sm:col-span-4 flex items-center justify-center sm:justify-start gap-1.5 bg-slate-100 p-1.5 rounded-2xl">
+            <span class="text-xs font-bold text-slate-500 pl-2 pr-1">타이머</span>
+            <button data-timer="0" class="timer-btn flex-1 py-2 px-2 rounded-xl font-bold text-sm transition bg-white text-slate-700 shadow-sm">바로</button>
+            <button data-timer="3" class="timer-btn flex-1 py-2 px-2 rounded-xl font-bold text-sm transition bg-pink-500 text-white shadow-sm">3초</button>
+            <button data-timer="5" class="timer-btn flex-1 py-2 px-2 rounded-xl font-bold text-sm transition text-slate-600 hover:bg-white/60">5초</button>
+          </div>
+
+          <!-- 메인 셔터 / 다시 찍기 버튼 -->
+          <div class="sm:col-span-4 flex justify-center">
+            <button id="btnShutter" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-orange-400 hover:brightness-105 active:scale-95 text-white font-jua text-2xl shadow-lg shadow-pink-200 transition flex items-center justify-center gap-2">
+              <span>📸</span>
+              <span id="btnShutterText">사진 찍기!</span>
+            </button>
+          </div>
+
+          <!-- 프레임 선택 -->
+          <div class="sm:col-span-4 flex items-center justify-center sm:justify-end gap-1.5 bg-slate-100 p-1.5 rounded-2xl">
+            <button data-frame="basic" class="frame-btn flex-1 py-2 px-2 rounded-xl font-bold text-xs sm:text-sm transition bg-white text-slate-800 shadow-sm">기본</button>
+            <button data-frame="blossom" class="frame-btn flex-1 py-2 px-2 rounded-xl font-bold text-xs sm:text-sm transition text-slate-600 hover:bg-white/60">🌸 벚꽃</button>
+            <button data-frame="polaroid" class="frame-btn flex-1 py-2 px-2 rounded-xl font-bold text-xs sm:text-sm transition text-slate-600 hover:bg-white/60">📷 폴라</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1단계 하단 이동 버튼 -->
+      <div class="flex justify-end">
+        <button type="button" id="btnStep1Next" class="w-full sm:w-auto px-8 py-4 rounded-3xl bg-gradient-to-r from-pink-500 to-orange-400 hover:brightness-105 active:scale-95 text-white font-jua text-2xl shadow-lg shadow-pink-200 transition flex items-center justify-center gap-2">
+          <span>다음 단계: 내 정보 입력</span>
+          <span>➡️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== [2단계 섹션]: 나의 인적사항 입력 ==================== -->
+    <section id="stepSection2" class="step-section hidden w-full max-w-3xl mx-auto flex flex-col gap-5">
+      <div class="bg-white rounded-3xl shadow-lg border-2 border-sky-100 p-5 sm:p-7 flex flex-col gap-5">
+        <div class="flex items-center justify-between border-b-2 border-sky-50 pb-3">
+          <h2 class="font-jua text-2xl sm:text-3xl text-slate-800 flex items-center gap-2">
+            <span>✏️</span> 나의 인적사항
+          </h2>
+          <span class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-sky-100 text-sky-700">
+            터치해서 입력해요
+          </span>
+        </div>
+
+        <!-- 이름 입력 -->
+        <div>
+          <label for="inputName" class="block text-sm font-bold text-slate-600 mb-1.5">이름</label>
+          <input type="text" id="inputName" placeholder="이름을 입력해 주세요 (예: 김하늘)" 
+            class="w-full px-4 py-3.5 rounded-2xl bg-amber-50/60 border-2 border-amber-200 focus:border-amber-400 focus:bg-white focus:outline-none text-xl sm:text-2xl font-bold text-slate-800 placeholder:text-slate-400 placeholder:font-normal transition">
+        </div>
+
+        <!-- 학교 / 학년 / 반 -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-sm font-bold text-slate-600">학교 / 학년 / 반</label>
+            <span id="classFixedBadge" class="hidden text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+              📌 학급 설정 고정됨
+            </span>
+          </div>
+          <div class="grid grid-cols-12 gap-2">
+            <input type="text" id="inputSchool" placeholder="OO초등학교" 
+              class="col-span-6 px-3.5 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:border-sky-400 focus:bg-white focus:outline-none text-base sm:text-lg font-bold text-slate-800 transition">
+            <div class="col-span-3 relative">
+              <input type="text" id="inputGrade" placeholder="1" 
+                class="w-full pl-3 pr-8 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:border-sky-400 focus:bg-white focus:outline-none text-base sm:text-lg font-bold text-center text-slate-800 transition">
+              <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-sm">학년</span>
+            </div>
+            <div class="col-span-3 relative">
+              <input type="text" id="inputClassNum" placeholder="1" 
+                class="w-full pl-3 pr-7 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:border-sky-400 focus:bg-white focus:outline-none text-base sm:text-lg font-bold text-center text-slate-800 transition">
+              <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-sm">반</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 성별 선택 -->
+        <div>
+          <label class="block text-sm font-bold text-slate-600 mb-1.5">성별</label>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" data-gender="남자" class="gender-btn py-4 px-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-sky-50 font-jua text-2xl text-slate-700 transition flex items-center justify-center gap-2 active:scale-95">
+              <span>👦</span> 남자
+            </button>
+            <button type="button" data-gender="여자" class="gender-btn py-4 px-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-pink-50 font-jua text-2xl text-slate-700 transition flex items-center justify-center gap-2 active:scale-95">
+              <span>👧</span> 여자
+            </button>
+          </div>
+        </div>
+
+        <!-- 좋아하는 것 선택 -->
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-bold text-slate-600">좋아하는 것 (여러 개 고를 수 있어요!)</label>
+            <span id="selectedLikesCount" class="text-xs font-bold text-pink-600 bg-pink-50 px-2.5 py-0.5 rounded-full">0개 선택</span>
+          </div>
+          
+          <!-- 이모지+단어 카드 그리드 -->
+          <div id="likesGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 max-h-[260px] overflow-y-auto pr-1 py-0.5">
+            <!-- JS로 렌더링 -->
+          </div>
+
+          <!-- 직접 입력해서 추가 -->
+          <div class="flex gap-2 mt-1">
+            <input type="text" id="inputCustomLike" placeholder="직접 입력 (예: 태권도, 공룡)" 
+              class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 focus:border-pink-400 focus:bg-white focus:outline-none text-sm sm:text-base font-medium transition">
+            <button type="button" id="btnAddCustomLike" class="px-4 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 active:scale-95 text-white font-bold text-sm sm:text-base shadow-sm transition whitespace-nowrap">
+              + 추가
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2단계 하단 이동 버튼 -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button type="button" id="btnStep2Prev" class="flex-1 sm:flex-none px-7 py-4 rounded-3xl bg-white hover:bg-slate-100 active:scale-95 text-slate-700 font-jua text-xl sm:text-2xl shadow-md border-2 border-slate-200 transition flex items-center justify-center gap-2">
+          <span>⬅️</span>
+          <span>이전: 사진 찍기</span>
+        </button>
+        <button type="button" id="btnStep2Next" class="flex-1 sm:flex-none px-8 py-4 rounded-3xl bg-gradient-to-r from-pink-500 to-orange-400 hover:brightness-105 active:scale-95 text-white font-jua text-xl sm:text-2xl shadow-lg shadow-pink-200 transition flex items-center justify-center gap-2">
+          <span>다음 단계: 발표하기</span>
+          <span>➡️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== [3단계 섹션]: 한 줄씩 읽는 단계별 발표 ==================== -->
+    <section id="stepSection3" class="step-section hidden w-full max-w-4xl mx-auto flex flex-col gap-5">
+      <div class="bg-white rounded-3xl shadow-lg border-2 border-amber-200 p-5 sm:p-7 flex flex-col gap-5">
+        
+        <!-- 상단: 촬영된 사진 썸네일 카드 + 안내 -->
+        <div class="flex flex-col sm:flex-row items-center gap-5 bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 rounded-3xl p-4 sm:p-5 border-2 border-amber-200">
+          <div class="w-40 sm:w-48 aspect-[4/3] rounded-2xl overflow-hidden bg-slate-200 border-4 border-white shadow-md flex-shrink-0 flex items-center justify-center">
+            <img id="step3PhotoThumb" src="" alt="내 사진 미리보기" class="w-full h-full object-cover hidden">
+            <div id="step3NoPhoto" class="flex flex-col items-center justify-center text-slate-400">
+              <span class="text-4xl">😊</span>
+              <span class="font-jua text-xs mt-1">사진 없음</span>
+            </div>
+          </div>
+          <div class="flex-1 text-center sm:text-left">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-400 text-amber-950 font-jua text-sm mb-2">
+              💬 한 줄씩 읽는 나의 자기소개
+            </span>
+            <h2 class="font-jua text-2xl sm:text-3xl text-slate-800 mb-1">
+              문장 카드를 눌러 한 줄씩 발표해 보아요!
+            </h2>
+            <p class="text-sm text-amber-800 font-medium">
+              읽고 싶은 줄을 직접 터치하거나 아래 버튼으로 차례대로 들을 수 있어요.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4줄 단계별 문장 카드 리스트 -->
+        <div id="step3ScriptLines" class="flex flex-col gap-3">
+          <!-- JS로 1~4줄 카드 렌더링 -->
+        </div>
+
+        <!-- 학생용 한 줄씩 읽기 컨트롤 버튼 -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+          <button type="button" id="btnStep3PrevLine" class="px-5 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 font-bold text-base sm:text-lg border-2 border-slate-200 transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+            <span>⬅️</span> 이전 줄
+          </button>
+          <button type="button" id="btnStep3SpeakLine" class="px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-bold text-base sm:text-lg shadow-md shadow-emerald-200 transition flex items-center gap-2">
+            <span>🔊</span> 이 줄 읽기
+          </button>
+          <button type="button" id="btnStep3NextLine" class="px-5 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-500 active:scale-95 text-amber-950 font-bold text-base sm:text-lg shadow-md shadow-amber-200 transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+            <span>다음 줄</span> <span>➡️</span>
+          </button>
+          <button type="button" id="btnStep3SpeakAll" class="px-6 py-3.5 rounded-2xl bg-sky-500 hover:bg-sky-600 active:scale-95 text-white font-bold text-base sm:text-lg shadow-md shadow-sky-200 transition flex items-center gap-2">
+            <span>🔊</span> <span class="speak-all-label">전체 한 줄씩 듣기</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3단계 하단 이동 버튼 -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button type="button" id="btnStep3Prev" class="flex-1 sm:flex-none px-7 py-4 rounded-3xl bg-white hover:bg-slate-100 active:scale-95 text-slate-700 font-jua text-xl sm:text-2xl shadow-md border-2 border-slate-200 transition flex items-center justify-center gap-2">
+          <span>⬅️</span>
+          <span>이전: 내 정보 입력</span>
+        </button>
+        <button type="button" id="btnOpenPresentModal" class="flex-1 sm:flex-none px-8 py-4 rounded-3xl bg-gradient-to-r from-violet-500 to-purple-500 hover:brightness-105 active:scale-95 text-white font-jua text-xl sm:text-2xl shadow-lg shadow-purple-200 transition flex items-center justify-center gap-2">
+          <span>🎤</span>
+          <span>전체화면 발표하기</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 모달 1: 학급 설정 모달 ==================== -->
+  <div id="classSettingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-4 border-sky-100 animate-fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-jua text-2xl text-slate-800 flex items-center gap-2">
+          <span>⚙️</span> 학급 정보 고정 설정
+        </h3>
+        <button class="close-modal-btn w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-600">✕</button>
+      </div>
+      <p class="text-sm text-slate-500 mb-5">
+        학교, 학년, 반을 한 번 저장해 두면 <strong>[다음 친구]</strong> 버튼을 눌러도 지워지지 않고 자동으로 채워집니다.
+      </p>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">학교 이름</label>
+          <input type="text" id="settingSchool" placeholder="예: 행복초등학교" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:border-sky-400 focus:outline-none font-bold text-lg">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">학년</label>
+            <input type="text" id="settingGrade" placeholder="예: 1" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:border-sky-400 focus:outline-none font-bold text-lg text-center">
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">반</label>
+            <input type="text" id="settingClassNum" placeholder="예: 2" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:border-sky-400 focus:outline-none font-bold text-lg text-center">
+          </div>
+        </div>
+      </div>
+      <div class="flex gap-2 mt-6">
+        <button id="btnSaveClassSettings" class="flex-1 py-3.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-lg shadow-md transition active:scale-95">
+          저장하고 적용하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 모달 2: 전체화면 발표 모달 ==================== -->
+  <div id="presentModal" class="hidden fixed inset-0 z-50 bg-gradient-to-br from-pink-100 via-cream to-sky-100 flex flex-col overflow-y-auto">
+    <!-- 폭죽 콘페티 캔버스 -->
+    <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- 상단 바 (닫기 버튼은 교사용으로 차분하게 분리) -->
+    <div class="flex items-center justify-between px-6 py-3.5 bg-white/85 backdrop-blur-md border-b border-pink-100 sticky top-0 z-40">
+      <div class="font-jua text-2xl sm:text-3xl text-pink-600 flex items-center gap-2">
+        <span>🎤</span> 우리 반 친구를 소개합니다!
+      </div>
+      <button id="btnClosePresentModal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-300 font-bold text-sm transition active:scale-95">
+        ✕ 닫기
+      </button>
+    </div>
+
+    <!-- 발표 본문 -->
+    <div class="flex-1 max-w-6xl w-full mx-auto p-5 sm:p-8 flex flex-col justify-center gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- 발표 사진 -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div id="presentPhotoWrapper" class="relative w-full max-w-md aspect-[4/3] rounded-3xl overflow-hidden bg-slate-200 shadow-2xl border-8 border-white">
+            <img id="presentPhotoImg" src="" alt="발표 사진" class="w-full h-full object-cover hidden">
+            <div id="presentNoPhoto" class="w-full h-full flex flex-col items-center justify-center text-slate-400 bg-slate-100">
+              <span class="text-6xl mb-2">😊</span>
+              <span class="font-jua text-xl">사진이 아직 없어요</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 발표 인적사항 카드 -->
+        <div class="lg:col-span-7 bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-pink-100 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center gap-3">
+            <span id="presentNameBadge" class="font-jua text-4xl sm:text-5xl text-slate-800">이름</span>
+            <span id="presentGenderBadge" class="px-4 py-1.5 rounded-2xl bg-sky-100 text-sky-800 font-jua text-xl sm:text-2xl">성별</span>
+          </div>
+          
+          <div id="presentSchoolBadge" class="text-xl sm:text-2xl font-bold text-slate-600 flex items-center gap-2">
+            <span>🏫</span> <span>학교 학년 반</span>
+          </div>
+
+          <div>
+            <div class="text-sm font-bold text-pink-500 mb-2">❤️ 내가 좋아하는 것</div>
+            <div id="presentLikesContainer" class="flex flex-wrap gap-2">
+              <!-- 태그 렌더링 -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 한 줄씩 읽는 초대형 발표 대본 (4줄 카드) -->
+      <div id="presentScriptLines" class="flex flex-col gap-3">
+        <!-- JS로 1~4줄 카드 렌더링 -->
+      </div>
+
+      <!-- 학생 발표용 대형 액션 버튼 -->
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pb-4">
+        <button id="btnPresentPrevLine" class="px-6 py-4 rounded-3xl bg-white hover:bg-slate-100 active:scale-95 text-slate-800 font-jua text-xl sm:text-2xl shadow-md border-2 border-slate-200 transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+          <span>⬅️</span> 이전 줄
+        </button>
+        <button id="btnPresentSpeakLine" class="px-7 py-4 rounded-3xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-jua text-xl sm:text-2xl shadow-lg shadow-emerald-200 transition flex items-center gap-2">
+          <span>🔊</span> 이 줄 읽기
+        </button>
+        <button id="btnPresentNextLine" class="px-6 py-4 rounded-3xl bg-amber-400 hover:bg-amber-500 active:scale-95 text-amber-950 font-jua text-xl sm:text-2xl shadow-lg shadow-amber-200 transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+          <span>다음 줄</span> <span>➡️</span>
+        </button>
+        <button id="btnPresentSpeakAll" class="px-7 py-4 rounded-3xl bg-sky-500 hover:bg-sky-600 active:scale-95 text-white font-jua text-xl sm:text-2xl shadow-lg shadow-sky-200 transition flex items-center gap-2">
+          <span>🔊</span> <span class="speak-all-label">전체 한 줄씩 듣기</span>
+        </button>
+        <button id="btnPresentClap" class="px-8 py-4 rounded-3xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-105 active:scale-95 text-white font-jua text-2xl sm:text-3xl shadow-lg shadow-orange-200 transition flex items-center gap-2.5">
+          <span>👏</span> 박수 쳐주기!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 모달 3: 우리 반 친구 앨범 모달 ==================== -->
+  <div id="albumModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl border-4 border-amber-100 overflow-hidden">
+      <!-- 앨범 헤더 -->
+      <div class="px-6 py-4 bg-amber-50 border-b border-amber-100 flex flex-wrap items-center justify-between gap-3">
+        <h3 class="font-jua text-2xl sm:text-3xl text-amber-900 flex items-center gap-2">
+          <span>📖</span> 우리 반 친구 앨범 (<span id="albumModalCount">0</span>명)
+        </h3>
+        <div class="flex items-center gap-2">
+          <button id="btnClearAlbumAsk" class="px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-sm transition">
+            🗑️ 전체 비우기
+          </button>
+          <button class="close-modal-btn w-10 h-10 rounded-full bg-white hover:bg-amber-100 flex items-center justify-center font-bold text-slate-600 shadow-sm">✕</button>
+        </div>
+      </div>
+
+      <!-- 전체 비우기 확인 배너 (confirm() 대체) -->
+      <div id="clearAlbumConfirmBar" class="hidden bg-rose-50 px-6 py-3 border-b border-rose-200 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-rose-800 font-bold text-sm sm:text-base">⚠️ 저장된 모든 친구들의 앨범 카드를 정말 삭제할까요?</span>
+        <div class="flex gap-2">
+          <button id="btnClearAlbumCancel" class="px-4 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-sm">취소</button>
+          <button id="btnClearAlbumConfirm" class="px-4 py-1.5 rounded-xl bg-rose-500 text-white font-bold text-sm">네, 모두 삭제</button>
+        </div>
+      </div>
+
+      <!-- 앨범 그리드 -->
+      <div id="albumGrid" class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 flex-1 bg-slate-50/50">
+        <!-- JS로 렌더링 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 토스트 알림 ==================== -->
+  <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none flex flex-col gap-2 items-center"></div>
+
+  <!-- 카드 PNG 생성용 숨겨진 캔버스 -->
+  <canvas id="cardExportCanvas" width="1200" height="1500" class="hidden"></canvas>
+
+  <!-- ==================== JavaScript 로직 ==================== -->
+  <script>
+    // ==========================================
+    // 1. 상태 관리 및 기본 데이터
+    // ==========================================
+    const STORAGE_KEYS = {
+      CLASS_INFO: 'intro_photobooth_class_v1',
+      ALBUM: 'intro_photobooth_album_v1'
+    };
+
+    const POSE_MISSIONS = [
+      '✌️ 브이하기',
+      '🫶 손하트 만들기',
+      '🤝 어깨동무하기',
+      '👍 최고 포즈',
+      '😄 활짝 웃기',
+      '🙌 만세하기',
+      '🐻 곰돌이 귀 만들기',
+      '😎 멋지게 포즈 잡기',
+      '🌸 꽃받침 하기'
+    ];
+
+    const DEFAULT_LIKES = [
+      { emoji: '🍕', label: '피자' },
+      { emoji: '🍗', label: '치킨' },
+      { emoji: '🍓', label: '딸기' },
+      { emoji: '🍦', label: '아이스크림' },
+      { emoji: '🎮', label: '게임' },
+      { emoji: '▶️', label: '유튜브' },
+      { emoji: '🎨', label: '그림' },
+      { emoji: '🎵', label: '음악' },
+      { emoji: '💃', label: '춤' },
+      { emoji: '⚽', label: '축구' },
+      { emoji: '🐶', label: '강아지' },
+      { emoji: '🐱', label: '고양이' },
+      { emoji: '🚗', label: '자동차·기차' },
+      { emoji: '📚', label: '책' },
+      { emoji: '👫', label: '친구랑 놀기' },
+      { emoji: '🧱', label: '블록·레고' }
+    ];
+
+    const state = {
+      currentStep: 1, // 1: 사진 찍기, 2: 내 정보 입력, 3: 발표하기
+      activeLineIndex: 0, // 0~3 (한 줄씩 읽기 현재 차례)
+      isSpeakingAll: false,
+      
+      stream: null,
+      isCameraOn: false,
+      isMirrored: true,
+      selectedTimer: 3,
+      selectedFrame: 'basic', // 'basic' | 'blossom' | 'polaroid'
+      capturedDataUrl: null,
+      isCountingDown: false,
+      
+      // 학생 정보
+      name: '',
+      school: '',
+      grade: '',
+      classNum: '',
+      gender: '',
+      selectedLikes: [], // string[] (label만 저장)
+      customLikes: [],   // { emoji, label }[]
+      
+      // TTS
+      ttsRate: 1.0,
+      
+      // 앨범
+      album: [],
+      
+      // 현재 발표 모달에 표시 중인 데이터
+      presentingData: null
+    };
+
+    // AudioContext (Web Audio API 효과음)
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    // ==========================================
+    // 2. DOM 요소 참조
+    // ==========================================
+    const els = {
+      // 교사 메뉴
+      btnToggleTeacherMenu: document.getElementById('btnToggleTeacherMenu'),
+      teacherMenuArrow: document.getElementById('teacherMenuArrow'),
+      teacherMenuPanel: document.getElementById('teacherMenuPanel'),
+      btnCloseTeacherMenu: document.getElementById('btnCloseTeacherMenu'),
+
+      // 단계 섹션
+      stepSection1: document.getElementById('stepSection1'),
+      stepSection2: document.getElementById('stepSection2'),
+      stepSection3: document.getElementById('stepSection3'),
+
+      // 카메라
+      video: document.getElementById('cameraVideo'),
+      capturedImg: document.getElementById('capturedPhotoImg'),
+      placeholder: document.getElementById('cameraPlaceholder'),
+      statusTitle: document.getElementById('cameraStatusTitle'),
+      statusDesc: document.getElementById('cameraStatusDesc'),
+      frameOverlay: document.getElementById('frameOverlay'),
+      blossomDeco: document.getElementById('blossomDeco'),
+      polaroidDeco: document.getElementById('polaroidDeco'),
+      countdownOverlay: document.getElementById('countdownOverlay'),
+      countdownNumber: document.getElementById('countdownNumber'),
+      shutterFlash: document.getElementById('shutterFlash'),
+      btnRetakeOverlay: document.getElementById('btnRetakeOverlay'),
+      btnShutter: document.getElementById('btnShutter'),
+      btnShutterText: document.getElementById('btnShutterText'),
+      btnToggleCamera: document.getElementById('btnToggleCamera'),
+      btnToggleCameraText: document.getElementById('btnToggleCameraText'),
+      cameraSelect: document.getElementById('cameraSelect'),
+      photoFileInput: document.getElementById('photoFileInput'),
+      captureCanvas: document.getElementById('captureCanvas'),
+      poseMissionText: document.getElementById('poseMissionText'),
+      
+      // 인적사항
+      inputName: document.getElementById('inputName'),
+      inputSchool: document.getElementById('inputSchool'),
+      inputGrade: document.getElementById('inputGrade'),
+      inputClassNum: document.getElementById('inputClassNum'),
+      classFixedBadge: document.getElementById('classFixedBadge'),
+      likesGrid: document.getElementById('likesGrid'),
+      selectedLikesCount: document.getElementById('selectedLikesCount'),
+      inputCustomLike: document.getElementById('inputCustomLike'),
+      
+      // 3단계 발표 화면
+      step3PhotoThumb: document.getElementById('step3PhotoThumb'),
+      step3NoPhoto: document.getElementById('step3NoPhoto'),
+      step3ScriptLines: document.getElementById('step3ScriptLines'),
+      btnStep3PrevLine: document.getElementById('btnStep3PrevLine'),
+      btnStep3SpeakLine: document.getElementById('btnStep3SpeakLine'),
+      btnStep3NextLine: document.getElementById('btnStep3NextLine'),
+      btnStep3SpeakAll: document.getElementById('btnStep3SpeakAll'),
+      
+      // 모달들
+      classSettingsModal: document.getElementById('classSettingsModal'),
+      settingSchool: document.getElementById('settingSchool'),
+      settingGrade: document.getElementById('settingGrade'),
+      settingClassNum: document.getElementById('settingClassNum'),
+      
+      presentModal: document.getElementById('presentModal'),
+      presentPhotoImg: document.getElementById('presentPhotoImg'),
+      presentNoPhoto: document.getElementById('presentNoPhoto'),
+      presentNameBadge: document.getElementById('presentNameBadge'),
+      presentGenderBadge: document.getElementById('presentGenderBadge'),
+      presentSchoolBadge: document.getElementById('presentSchoolBadge'),
+      presentLikesContainer: document.getElementById('presentLikesContainer'),
+      presentScriptLines: document.getElementById('presentScriptLines'),
+      btnPresentPrevLine: document.getElementById('btnPresentPrevLine'),
+      btnPresentSpeakLine: document.getElementById('btnPresentSpeakLine'),
+      btnPresentNextLine: document.getElementById('btnPresentNextLine'),
+      btnPresentSpeakAll: document.getElementById('btnPresentSpeakAll'),
+      
+      albumModal: document.getElementById('albumModal'),
+      albumGrid: document.getElementById('albumGrid'),
+      albumCountBadge: document.getElementById('albumCountBadge'),
+      albumModalCount: document.getElementById('albumModalCount'),
+      clearAlbumConfirmBar: document.getElementById('clearAlbumConfirmBar'),
+      
+      toastContainer: document.getElementById('toastContainer'),
+      cardExportCanvas: document.getElementById('cardExportCanvas'),
+      confettiCanvas: document.getElementById('confettiCanvas')
+    };
+
+    // ==========================================
+    // 3. 유틸리티 (토스트, 효과음, 대본 생성)
+    // ==========================================
+    function showToast(message, type = 'info') {
+      const colors = {
+        info: 'bg-slate-800 text-white',
+        success: 'bg-emerald-600 text-white',
+        warning: 'bg-amber-500 text-white',
+        error: 'bg-rose-600 text-white'
+      };
+      const toast = document.createElement('div');
+      toast.className = `px-5 py-3 rounded-2xl shadow-xl font-bold text-sm sm:text-base transition-all duration-300 transform translate-y-4 opacity-0 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      els.toastContainer.appendChild(toast);
+      
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+      
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    // 찰칵 셔터 효과음 (Web Audio API)
+    function playShutterSound() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        
+        const bufferSize = ctx.sampleRate * 0.08;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1800;
+        
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.6, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+        
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(now);
+      } catch (e) {
+        console.warn('Audio error:', e);
+      }
+    }
+
+    // 카운트다운 삐- 효과음
+    function playBeepSound(high = false) {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(high ? 880 : 520, now);
+        gain.gain.setValueAtTime(0.25, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      } catch (e) {}
+    }
+
+    // 축하 팡파레 효과음 (Web Audio API)
+    function playFanfareSound() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // 도 미 솔 높은도
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          const start = now + idx * 0.1;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.01, start);
+          gain.gain.linearRampToValueAtTime(0.3, start + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.01, start + (idx === 3 ? 0.6 : 0.25));
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + (idx === 3 ? 0.65 : 0.28));
+        });
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // 4줄 분리 자기소개 문장 생성 (텍스트 + 하이라이트 HTML)
+    function buildScriptLines(data) {
+      const name = data.name?.trim() || '___';
+      const school = data.school?.trim() || 'OO초등학교';
+      const grade = data.grade?.trim() || 'O';
+      const classNum = data.classNum?.trim() || 'O';
+      const gender = data.gender?.trim() || '___';
+      const likes = (data.selectedLikes && data.selectedLikes.length > 0)
+        ? data.selectedLikes.join(', ')
+        : '___';
+
+      const hl = (val, colorClass) => `<span class="inline-block px-2 py-0.5 rounded-xl ${colorClass}">${escapeHtml(val)}</span>`;
+
+      return [
+        {
+          text: `안녕하세요! 제 이름은 ${name}입니다.`,
+          html: `안녕하세요! 제 이름은 ${hl(name, 'bg-pink-100 text-pink-700')}입니다.`
+        },
+        {
+          text: `${school} ${grade}학년 ${classNum}반이고, ${gender}입니다.`,
+          html: `${hl(school, 'bg-sky-100 text-sky-800')} ${hl(grade + '학년 ' + classNum + '반', 'bg-sky-100 text-sky-800')}이고, ${hl(gender, 'bg-purple-100 text-purple-700')}입니다.`
+        },
+        {
+          text: `제가 좋아하는 것은 ${likes}입니다.`,
+          html: `제가 좋아하는 것은 ${hl(likes, 'bg-emerald-100 text-emerald-800')}입니다.`
+        },
+        {
+          text: `앞으로 친하게 지내요!`,
+          html: `앞으로 친하게 지내요!`
+        }
+      ];
+    }
+
+    // PNG 카드 저장용 전체 문장 결합
+    function buildScript(data) {
+      return buildScriptLines(data).map(l => l.text).join(' ');
+    }
+
+    // ==========================================
+    // 4. 단계 전환 & 교사 메뉴 토글
+    // ==========================================
+    function goToStep(stepNum) {
+      if (stepNum < 1 || stepNum > 3) return;
+      stopSpeech();
+      state.currentStep = stepNum;
+
+      // 섹션 표시 전환
+      els.stepSection1.classList.toggle('hidden', stepNum !== 1);
+      els.stepSection2.classList.toggle('hidden', stepNum !== 2);
+      els.stepSection3.classList.toggle('hidden', stepNum !== 3);
+
+      // 상단 스텝 네비게이션 스타일 업데이트
+      document.querySelectorAll('.step-nav-btn').forEach(btn => {
+        const s = Number(btn.dataset.step);
+        if (s === stepNum) {
+          btn.className = 'step-nav-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl font-jua text-base sm:text-xl transition shadow-sm border-2 bg-gradient-to-r from-pink-500 to-orange-400 text-white border-pink-400';
+        } else {
+          btn.className = 'step-nav-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl font-jua text-base sm:text-xl transition border-2 bg-white text-slate-500 border-slate-200 hover:border-pink-200 hover:text-slate-700';
+        }
+      });
+
+      if (stepNum === 3) {
+        updateStep3View();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setTeacherMenuOpen(isOpen) {
+      els.teacherMenuPanel.classList.toggle('hidden', !isOpen);
+      els.btnToggleTeacherMenu.setAttribute('aria-expanded', String(isOpen));
+      els.teacherMenuArrow.textContent = isOpen ? '▲' : '▼';
+    }
+
+    // ==========================================
+    // 5. 한 줄씩 읽는 단계별 발표 (3단계 & 전체화면 모달 공용)
+    // ==========================================
+    function updateStep3View() {
+      // 사진 썸네일 업데이트
+      if (state.capturedDataUrl) {
+        els.step3PhotoThumb.src = state.capturedDataUrl;
+        els.step3PhotoThumb.classList.remove('hidden');
+        els.step3NoPhoto.classList.add('hidden');
+      } else {
+        els.step3PhotoThumb.classList.add('hidden');
+        els.step3NoPhoto.classList.remove('hidden');
+      }
+      renderStepLines(els.step3ScriptLines, state, false);
+      updateLineNavButtons();
+    }
+
+    function renderStepLines(container, dataObj, isModal = false) {
+      const lines = buildScriptLines(dataObj);
+      container.innerHTML = '';
+
+      lines.forEach((line, idx) => {
+        const isCurrent = idx === state.activeLineIndex;
+        const isPast = idx < state.activeLineIndex;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full text-left rounded-3xl transition-all duration-200 flex items-center gap-4 border-4 active:scale-[0.99] ${
+          isModal ? 'p-5 sm:p-6' : 'p-4 sm:p-5'
+        } ${
+          isCurrent
+            ? 'bg-gradient-to-r from-amber-50 via-yellow-50 to-pink-50 border-amber-400 shadow-lg ring-4 ring-pink-200/70 opacity-100'
+            : isPast
+              ? 'bg-emerald-50/60 border-emerald-200 opacity-85 hover:opacity-100'
+              : 'bg-white/80 border-slate-200 opacity-55 hover:opacity-90'
+        }`;
+
+        const badgeClass = isCurrent
+          ? 'bg-gradient-to-br from-pink-500 to-orange-400 text-white shadow-md scale-110'
+          : isPast
+            ? 'bg-emerald-500 text-white'
+            : 'bg-slate-200 text-slate-600';
+
+        const badgeContent = isPast ? '✓' : String(idx + 1);
+        const textSizeClass = isModal
+          ? (isCurrent ? 'text-2xl sm:text-4xl lg:text-[2.6rem]' : 'text-xl sm:text-3xl')
+          : (isCurrent ? 'text-xl sm:text-3xl' : 'text-lg sm:text-2xl');
+
+        btn.innerHTML = `
+          <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center font-jua text-xl sm:text-2xl flex-shrink-0 transition ${badgeClass}">
+            ${badgeContent}
+          </span>
+          <div class="flex-1 min-w-0">
+            ${isCurrent ? '<div class="inline-block mb-1 px-2.5 py-0.5 rounded-full bg-pink-500 text-white font-jua text-xs sm:text-sm">📢 지금 읽어요</div>' : ''}
+            <p class="font-jua ${textSizeClass} text-slate-800 leading-snug break-keep">
+              ${line.html}
+            </p>
+          </div>
+        `;
+
+        btn.addEventListener('click', () => {
+          selectAndSpeakLine(idx, dataObj, isModal);
+        });
+
+        container.appendChild(btn);
+      });
+    }
+
+    function updateLineNavButtons() {
+      const isFirst = state.activeLineIndex <= 0;
+      const isLast = state.activeLineIndex >= 3;
+
+      els.btnStep3PrevLine.disabled = isFirst;
+      els.btnStep3NextLine.disabled = isLast;
+      els.btnPresentPrevLine.disabled = isFirst;
+      els.btnPresentNextLine.disabled = isLast;
+
+      document.querySelectorAll('.speak-all-label').forEach(el => {
+        el.textContent = state.isSpeakingAll ? '읽기 중지' : '전체 한 줄씩 듣기';
+      });
+    }
+
+    function refreshActiveLinesUI() {
+      if (state.currentStep === 3) {
+        renderStepLines(els.step3ScriptLines, state, false);
+      }
+      if (!els.presentModal.classList.contains('hidden')) {
+        renderStepLines(els.presentScriptLines, state.presentingData || state, true);
+      }
+      updateLineNavButtons();
+    }
+
+    function stopSpeech() {
+      state.isSpeakingAll = false;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      updateLineNavButtons();
+    }
+
+    function speakLineText(text, onEndCallback = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast('이 브라우저에서는 음성 읽기 기능을 지원하지 않아요.', 'warning');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const cleanText = text.replace(/___/g, '');
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.lang = 'ko-KR';
+      utterance.rate = state.ttsRate;
+      utterance.pitch = 1.05;
+      if (onEndCallback) {
+        utterance.onend = onEndCallback;
+        utterance.onerror = () => {
+          state.isSpeakingAll = false;
+          updateLineNavButtons();
+        };
+      }
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function selectAndSpeakLine(index, dataObj, isModal = false) {
+      stopSpeech();
+      state.activeLineIndex = Math.max(0, Math.min(3, index));
+      refreshActiveLinesUI();
+      const lines = buildScriptLines(dataObj);
+      speakLineText(lines[state.activeLineIndex].text);
+    }
+
+    function toggleSpeakAllLines(dataObj) {
+      if (state.isSpeakingAll) {
+        stopSpeech();
+        return;
+      }
+      if (!('speechSynthesis' in window)) {
+        showToast('이 브라우저에서는 음성 읽기 기능을 지원하지 않아요.', 'warning');
+        return;
+      }
+
+      stopSpeech();
+      state.isSpeakingAll = true;
+      const lines = buildScriptLines(dataObj);
+
+      const playIndex = (idx) => {
+        if (!state.isSpeakingAll || idx >= lines.length) {
+          state.isSpeakingAll = false;
+          updateLineNavButtons();
+          return;
+        }
+        state.activeLineIndex = idx;
+        refreshActiveLinesUI();
+        speakLineText(lines[idx].text, () => {
+          if (!state.isSpeakingAll) return;
+          setTimeout(() => {
+            playIndex(idx + 1);
+          }, 260);
+        });
+      };
+
+      playIndex(0);
+    }
+
+    // ==========================================
+    // 6. 카메라 제어 (WebRTC) & 사진 촬영/업로드
+    // ==========================================
+    async function loadCameraDevices() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const videoDevices = devices.filter(d => d.kind === 'videoinput');
+        const currentVal = els.cameraSelect.value;
+        els.cameraSelect.innerHTML = '';
+        if (videoDevices.length === 0) {
+          els.cameraSelect.innerHTML = '<option value="">카메라 없음</option>';
+          return;
+        }
+        videoDevices.forEach((device, idx) => {
+          const opt = document.createElement('option');
+          opt.value = device.deviceId;
+          opt.textContent = device.label || `카메라 ${idx + 1}`;
+          els.cameraSelect.appendChild(opt);
+        });
+        if (currentVal && videoDevices.some(d => d.deviceId === currentVal)) {
+          els.cameraSelect.value = currentVal;
+        }
+      } catch (e) {
+        console.warn('장치 목록 불러오기 실패:', e);
+      }
+    }
+
+    async function startCamera(deviceId = null) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showCameraError('이 브라우저에서는 카메라를 지원하지 않습니다. [사진 파일 불러오기]를 이용해 주세요.');
+        return;
+      }
+
+      stopCamera();
+
+      try {
+        const constraints = {
+          video: deviceId
+            ? { deviceId: { exact: deviceId }, width: { ideal: 1280 }, height: { ideal: 960 } }
+            : { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } },
+          audio: false
+        };
+
+        const stream = await navigator.mediaDevices.getUserMedia(constraints);
+        state.stream = stream;
+        state.isCameraOn = true;
+        els.video.srcObject = stream;
+        await els.video.play();
+
+        // UI 전환
+        state.capturedDataUrl = null;
+        els.capturedImg.classList.add('hidden');
+        els.btnRetakeOverlay.classList.add('hidden');
+        els.placeholder.classList.add('hidden');
+        els.video.classList.remove('hidden');
+        els.btnToggleCameraText.textContent = '카메라 끄기';
+        els.btnShutterText.textContent = '사진 찍기!';
+
+        await loadCameraDevices();
+        showToast('카메라가 켜졌습니다! 포즈를 취해보세요 📸', 'success');
+      } catch (err) {
+        console.error('카메라 접근 오류:', err);
+        let msg = '카메라 권한이 거부되었거나 연결된 카메라가 없습니다.';
+        if (err.name === 'NotFoundError') msg = '연결된 카메라를 찾을 수 없습니다.';
+        else if (err.name === 'NotAllowedError') msg = '브라우저에서 카메라 사용 권한을 허용해 주세요.';
+        showCameraError(msg + ' 아래 [사진 파일 불러오기] 버튼으로 사진을 올릴 수 있어요!');
+      }
+    }
+
+    function stopCamera() {
+      if (state.stream) {
+        state.stream.getTracks().forEach(track => track.stop());
+        state.stream = null;
+      }
+      state.isCameraOn = false;
+      els.video.srcObject = null;
+      els.video.classList.add('hidden');
+      els.btnToggleCameraText.textContent = '카메라 켜기';
+      if (!state.capturedDataUrl) {
+        els.placeholder.classList.remove('hidden');
+      }
+    }
+
+    function showCameraError(message) {
+      els.statusTitle.textContent = '카메라를 켤 수 없어요';
+      els.statusDesc.innerHTML = message;
+      els.placeholder.classList.remove('hidden');
+      showToast('카메라 연결 실패: 사진 불러오기를 이용해 주세요.', 'warning');
+    }
+
+    // 촬영 실행 (타이머 포함)
+    function handleShutterClick() {
+      if (state.isCountingDown) return;
+
+      if (state.capturedDataUrl) {
+        retakePhoto();
+        return;
+      }
+
+      if (!state.isCameraOn) {
+        startCamera(els.cameraSelect.value || null);
+        return;
+      }
+
+      const sec = state.selectedTimer;
+      if (sec === 0) {
+        captureFrameFromVideo();
+      } else {
+        runCountdown(sec);
+      }
+    }
+
+    function runCountdown(seconds) {
+      state.isCountingDown = true;
+      let remaining = seconds;
+      els.countdownOverlay.classList.remove('hidden');
+      
+      const tick = () => {
+        els.countdownNumber.textContent = remaining;
+        els.countdownNumber.classList.remove('countdown-pop');
+        void els.countdownNumber.offsetWidth;
+        els.countdownNumber.classList.add('countdown-pop');
+        playBeepSound(remaining === 1);
+
+        if (remaining <= 1) {
+          setTimeout(() => {
+            els.countdownOverlay.classList.add('hidden');
+            state.isCountingDown = false;
+            captureFrameFromVideo();
+          }, 950);
+        } else {
+          remaining--;
+          setTimeout(tick, 1000);
+        }
+      };
+      tick();
+    }
+
+    function captureFrameFromVideo() {
+      if (!els.video.videoWidth) return;
+
+      playShutterSound();
+      els.shutterFlash.classList.remove('hidden', 'flash-active');
+      void els.shutterFlash.offsetWidth;
+      els.shutterFlash.classList.add('flash-active');
+      setTimeout(() => els.shutterFlash.classList.add('hidden'), 500);
+
+      // 4:3 비율로 중앙 크롭 캡처
+      const vw = els.video.videoWidth;
+      const vh = els.video.videoHeight;
+      const targetRatio = 4 / 3;
+      let sx = 0, sy = 0, sw = vw, sh = vh;
+      if (vw / vh > targetRatio) {
+        sw = vh * targetRatio;
+        sx = (vw - sw) / 2;
+      } else {
+        sh = vw / targetRatio;
+        sy = (vh - sh) / 2;
+      }
+
+      const canvas = els.captureCanvas;
+      canvas.width = 960;
+      canvas.height = 720;
+      const ctx = canvas.getContext('2d');
+
+      ctx.save();
+      if (state.isMirrored) {
+        ctx.translate(canvas.width, 0);
+        ctx.scale(-1, 1);
+      }
+      ctx.drawImage(els.video, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+      ctx.restore();
+
+      state.capturedDataUrl = canvas.toDataURL('image/jpeg', 0.9);
+      showCapturedPhoto(state.capturedDataUrl);
+      showToast('멋진 사진이 찍혔어요! ✨', 'success');
+    }
+
+    function showCapturedPhoto(dataUrl) {
+      els.capturedImg.src = dataUrl;
+      els.capturedImg.classList.remove('hidden');
+      els.video.classList.add('hidden');
+      els.placeholder.classList.add('hidden');
+      els.btnRetakeOverlay.classList.remove('hidden');
+      els.btnShutterText.textContent = '다시 찍기';
+    }
+
+    function retakePhoto() {
+      state.capturedDataUrl = null;
+      els.capturedImg.classList.add('hidden');
+      els.btnRetakeOverlay.classList.add('hidden');
+      els.btnShutterText.textContent = '사진 찍기!';
+      if (state.isCameraOn) {
+        els.video.classList.remove('hidden');
+      } else {
+        els.placeholder.classList.remove('hidden');
+      }
+    }
+
+    // 사진 파일 불러오기 백업
+    function handlePhotoFileUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = els.captureCanvas;
+          canvas.width = 960;
+          canvas.height = 720;
+          const ctx = canvas.getContext('2d');
+          const ratio = Math.max(canvas.width / img.width, canvas.height / img.height);
+          const nw = img.width * ratio;
+          const nh = img.height * ratio;
+          ctx.drawImage(img, (canvas.width - nw) / 2, (canvas.height - nh) / 2, nw, nh);
+          state.capturedDataUrl = canvas.toDataURL('image/jpeg', 0.9);
+          showCapturedPhoto(state.capturedDataUrl);
+          if (state.currentStep === 3) updateStep3View();
+          showToast('사진을 불러왔어요! 🖼️', 'success');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    // 프레임 적용
+    function applyFrame(frameType) {
+      state.selectedFrame = frameType;
+      els.frameOverlay.classList.remove('frame-basic', 'frame-blossom', 'frame-polaroid');
+      els.blossomDeco.classList.add('hidden');
+      els.polaroidDeco.classList.add('hidden');
+
+      if (frameType === 'basic') {
+        els.frameOverlay.classList.add('frame-basic');
+      } else if (frameType === 'blossom') {
+        els.frameOverlay.classList.add('frame-blossom');
+        els.blossomDeco.classList.remove('hidden');
+      } else if (frameType === 'polaroid') {
+        els.frameOverlay.classList.add('frame-polaroid');
+        els.polaroidDeco.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.frame-btn').forEach(btn => {
+        const active = btn.dataset.frame === frameType;
+        btn.className = `frame-btn flex-1 py-2 px-2 rounded-xl font-bold text-xs sm:text-sm transition ${
+          active ? 'bg-white text-pink-600 shadow-sm' : 'text-slate-600 hover:bg-white/60'
+        }`;
+      });
+    }
+
+    // ==========================================
+    // 7. 좋아하는 것 렌더링 & 선택
+    // ==========================================
+    function renderLikesGrid() {
+      const allLikes = [...DEFAULT_LIKES, ...state.customLikes];
+      els.likesGrid.innerHTML = '';
+
+      allLikes.forEach(item => {
+        const isSelected = state.selectedLikes.includes(item.label);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 transition active:scale-95 ${
+          isSelected
+            ? 'bg-pink-100 border-pink-400 text-pink-900 shadow-sm ring-2 ring-pink-200'
+            : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-pink-50/50'
+        }`;
+        btn.innerHTML = `
+          <span class="text-2xl sm:text-3xl mb-1 leading-none">${item.emoji}</span>
+          <span class="text-xs sm:text-sm font-bold leading-tight text-center break-keep">${escapeHtml(item.label)}</span>
+        `;
+        btn.addEventListener('click', () => {
+          toggleLike(item.label);
+        });
+        els.likesGrid.appendChild(btn);
+      });
+
+      els.selectedLikesCount.textContent = `${state.selectedLikes.length}개 선택`;
+    }
+
+    function toggleLike(label) {
+      const idx = state.selectedLikes.indexOf(label);
+      if (idx >= 0) {
+        state.selectedLikes.splice(idx, 1);
+      } else {
+        state.selectedLikes.push(label);
+      }
+      renderLikesGrid();
+    }
+
+    function addCustomLike() {
+      const val = els.inputCustomLike.value.trim();
+      if (!val) return;
+      const exists = [...DEFAULT_LIKES, ...state.customLikes].some(i => i.label === val);
+      if (!exists) {
+        state.customLikes.push({ emoji: '⭐', label: val });
+      }
+      if (!state.selectedLikes.includes(val)) {
+        state.selectedLikes.push(val);
+      }
+      els.inputCustomLike.value = '';
+      renderLikesGrid();
+      showToast(`'${val}' 항목이 추가되었어요!`, 'success');
+    }
+
+    // ==========================================
+    // 8. 전체화면 발표 모달 & 콘페티 폭죽
+    // ==========================================
+    function openPresentModal(dataObj = state) {
+      stopSpeech();
+      state.activeLineIndex = 0; // 항상 1번 줄부터 시작
+      state.presentingData = {
+        ...dataObj,
+        selectedLikes: [...(dataObj.selectedLikes || [])]
+      };
+      const d = state.presentingData;
+
+      if (d.capturedDataUrl) {
+        els.presentPhotoImg.src = d.capturedDataUrl;
+        els.presentPhotoImg.classList.remove('hidden');
+        els.presentNoPhoto.classList.add('hidden');
+      } else {
+        els.presentPhotoImg.classList.add('hidden');
+        els.presentNoPhoto.classList.remove('hidden');
+      }
+
+      els.presentNameBadge.textContent = d.name?.trim() || '이름 미입력';
+      els.presentGenderBadge.textContent = d.gender ? (d.gender === '남자' ? '👦 남자' : '👧 여자') : '성별 미선택';
+      els.presentGenderBadge.className = `px-4 py-1.5 rounded-2xl font-jua text-xl sm:text-2xl ${
+        d.gender === '여자' ? 'bg-pink-100 text-pink-700' : 'bg-sky-100 text-sky-800'
+      }`;
+      
+      const schoolTxt = `${d.school?.trim() || 'OO초등학교'} ${d.grade?.trim() || 'O'}학년 ${d.classNum?.trim() || 'O'}반`;
+      els.presentSchoolBadge.innerHTML = `<span>🏫</span> <span>${escapeHtml(schoolTxt)}</span>`;
+
+      els.presentLikesContainer.innerHTML = '';
+      if (d.selectedLikes && d.selectedLikes.length > 0) {
+        d.selectedLikes.forEach(like => {
+          const found = [...DEFAULT_LIKES, ...state.customLikes].find(i => i.label === like);
+          const emoji = found ? found.emoji : '⭐';
+          const span = document.createElement('span');
+          span.className = 'px-4 py-2 rounded-2xl bg-pink-50 border-2 border-pink-200 text-pink-800 font-bold text-lg sm:text-xl';
+          span.textContent = `${emoji} ${like}`;
+          els.presentLikesContainer.appendChild(span);
+        });
+      } else {
+        els.presentLikesContainer.innerHTML = '<span class="text-slate-400 font-medium">선택한 항목이 없어요</span>';
+      }
+
+      els.presentModal.classList.remove('hidden');
+      renderStepLines(els.presentScriptLines, d, true);
+      updateLineNavButtons();
+    }
+
+    // 폭죽 콘페티 애니메이션
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function launchConfetti() {
+      playFanfareSound();
+      const canvas = els.confettiCanvas;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const ctx = canvas.getContext('2d');
+      const colors = ['#FF6B8B', '#FFD166', '#06D6A0', '#118AB2', '#A855F7', '#FB923C'];
+
+      for (let i = 0; i < 120; i++) {
+        confettiParticles.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 300,
+          y: canvas.height * 0.65,
+          vx: (Math.random() - 0.5) * 18,
+          vy: -Math.random() * 18 - 8,
+          size: Math.random() * 10 + 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          life: 140
+        });
+      }
+
+      if (!confettiAnimId) {
+        const animate = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiParticles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.45;
+            p.rotation += p.vRot;
+            p.life--;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rotation * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            ctx.restore();
+          });
+          confettiParticles = confettiParticles.filter(p => p.life > 0 && p.y < canvas.height + 50);
+          if (confettiParticles.length > 0) {
+            confettiAnimId = requestAnimationFrame(animate);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiAnimId = null;
+          }
+        };
+        animate();
+      }
+    }
+
+    // ==========================================
+    // 9. 고화질 자기소개 카드 PNG 저장 (HTML5 Canvas 1200x1500)
+    // ==========================================
+    async function downloadCardPNG() {
+      const canvas = els.cardExportCanvas;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;   // 1200
+      const H = canvas.height;  // 1500
+
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, '#FFF5F7');
+      grad.addColorStop(0.5, '#FFFDF7');
+      grad.addColorStop(1, '#EFF6FF');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = '#FBCFE8';
+      ctx.lineWidth = 20;
+      ctx.strokeRect(20, 20, W - 40, H - 40);
+
+      ctx.fillStyle = '#EC4899';
+      ctx.font = 'bold 52px "Jua", "Noto Sans KR", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✨ 새학기 우리 반 자기소개 카드 ✨', W / 2, 115);
+
+      const px = 140, py = 155, pw = 920, ph = 690;
+      
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.12)';
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 10;
+      if (state.selectedFrame === 'blossom') {
+        ctx.fillStyle = '#FFD6E0';
+        roundRect(ctx, px - 22, py - 22, pw + 44, ph + 44, 36);
+        ctx.fill();
+      } else if (state.selectedFrame === 'polaroid') {
+        ctx.fillStyle = '#FFFFFF';
+        roundRect(ctx, px - 24, py - 24, pw + 48, ph + 105, 16);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = '#FFFFFF';
+        roundRect(ctx, px - 18, py - 18, pw + 36, ph + 36, 32);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      if (state.capturedDataUrl) {
+        await new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            ctx.save();
+            roundRect(ctx, px, py, pw, ph, 20);
+            ctx.clip();
+            ctx.drawImage(img, px, py, pw, ph);
+            ctx.restore();
+            resolve();
+          };
+          img.onerror = resolve;
+          img.src = state.capturedDataUrl;
+        });
+      } else {
+        ctx.fillStyle = '#F1F5F9';
+        roundRect(ctx, px, py, pw, ph, 20);
+        ctx.fill();
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = 'bold 44px "Noto Sans KR", sans-serif';
+        ctx.fillText('📷 사진이 없습니다', W / 2, py + ph / 2);
+      }
+
+      if (state.selectedFrame === 'blossom') {
+        ctx.font = '56px sans-serif';
+        ctx.fillText('🌸', px + 40, py + 65);
+        ctx.fillText('🌸', px + pw - 40, py + 65);
+        ctx.fillText('🌷', px + 40, py + ph - 25);
+        ctx.fillText('🌼', px + pw - 40, py + ph - 25);
+      } else if (state.selectedFrame === 'polaroid') {
+        ctx.fillStyle = '#64748B';
+        ctx.font = 'bold 34px "Jua", sans-serif';
+        ctx.fillText('📸 우리 반 소중한 추억', W / 2, py + ph + 55);
+      }
+
+      const boxY = state.selectedFrame === 'polaroid' ? 955 : 905;
+      const boxH = H - boxY - 65;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = '#FDE68A';
+      ctx.lineWidth = 6;
+      roundRect(ctx, 90, boxY, W - 180, boxH, 36);
+      ctx.fill();
+      ctx.stroke();
+
+      const nameStr = state.name.trim() || '이름 미입력';
+      const genderStr = state.gender ? `(${state.gender})` : '';
+      const schoolStr = `${state.school.trim() || 'OO초등학교'} ${state.grade.trim() || 'O'}학년 ${state.classNum.trim() || 'O'}반`;
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#1E293B';
+      ctx.font = 'bold 58px "Jua", "Noto Sans KR", sans-serif';
+      ctx.fillText(`${nameStr} ${genderStr}`, W / 2, boxY + 85);
+
+      ctx.fillStyle = '#0284C7';
+      ctx.font = 'bold 34px "Noto Sans KR", sans-serif';
+      ctx.fillText(`🏫 ${schoolStr}`, W / 2, boxY + 145);
+
+      const likesStr = state.selectedLikes.length > 0 ? state.selectedLikes.join(' · ') : '아직 고르지 않았어요';
+      ctx.fillStyle = '#DB2777';
+      ctx.font = 'bold 32px "Noto Sans KR", sans-serif';
+      ctx.fillText(`❤️ 좋아하는 것: ${likesStr}`, W / 2, boxY + 210);
+
+      ctx.fillStyle = '#334155';
+      ctx.font = '500 32px "Noto Sans KR", sans-serif';
+      const script = buildScript(state);
+      wrapCanvasText(ctx, script, W / 2, boxY + 285, W - 260, 48);
+
+      const link = document.createElement('a');
+      link.download = `자기소개_${nameStr}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('자기소개 카드(PNG)가 저장되었습니다! 🖼️', 'success');
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      let currY = y;
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line + words[i] + ' ';
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && i > 0) {
+          ctx.fillText(line.trim(), x, currY);
+          line = words[i] + ' ';
+          currY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line.trim(), x, currY);
+    }
+
+    // ==========================================
+    // 10. LocalStorage: 학급 설정 & 우리 반 앨범
+    // ==========================================
+    function loadClassSettings() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.CLASS_INFO) || 'null');
+        if (saved && (saved.school || saved.grade || saved.classNum)) {
+          state.school = saved.school || '';
+          state.grade = saved.grade || '';
+          state.classNum = saved.classNum || '';
+          els.inputSchool.value = state.school;
+          els.inputGrade.value = state.grade;
+          els.inputClassNum.value = state.classNum;
+          els.classFixedBadge.classList.remove('hidden');
+        }
+      } catch (e) {}
+    }
+
+    function saveClassSettings() {
+      const data = {
+        school: els.settingSchool.value.trim(),
+        grade: els.settingGrade.value.trim(),
+        classNum: els.settingClassNum.value.trim()
+      };
+      try {
+        localStorage.setItem(STORAGE_KEYS.CLASS_INFO, JSON.stringify(data));
+      } catch (e) {}
+
+      state.school = data.school;
+      state.grade = data.grade;
+      state.classNum = data.classNum;
+      els.inputSchool.value = state.school;
+      els.inputGrade.value = state.grade;
+      els.inputClassNum.value = state.classNum;
+      els.classFixedBadge.classList.remove('hidden');
+      els.classSettingsModal.classList.add('hidden');
+      if (state.currentStep === 3) updateStep3View();
+      showToast('학급 정보가 저장되어 고정되었습니다! 📌', 'success');
+    }
+
+    function loadAlbum() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.ALBUM) || '[]');
+        state.album = Array.isArray(saved) ? saved : [];
+      } catch (e) {
+        state.album = [];
+      }
+      updateAlbumBadges();
+    }
+
+    function updateAlbumBadges() {
+      els.albumCountBadge.textContent = state.album.length;
+      els.albumModalCount.textContent = state.album.length;
+    }
+
+    async function resizeImageForAlbum(dataUrl) {
+      if (!dataUrl) return null;
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = 480;
+          c.height = 360;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          resolve(c.toDataURL('image/jpeg', 0.72));
+        };
+        img.onerror = () => resolve(null);
+        img.src = dataUrl;
+      });
+    }
+
+    async function saveCurrentToAlbum() {
+      if (!state.name.trim()) {
+        showToast('먼저 이름을 입력해 주세요! ✏️', 'warning');
+        goToStep(2);
+        els.inputName.focus();
+        return;
+      }
+
+      const thumbPhoto = await resizeImageForAlbum(state.capturedDataUrl);
+      const entry = {
+        id: Date.now().toString(),
+        name: state.name.trim(),
+        school: state.school.trim(),
+        grade: state.grade.trim(),
+        classNum: state.classNum.trim(),
+        gender: state.gender,
+        selectedLikes: [...state.selectedLikes],
+        capturedDataUrl: thumbPhoto,
+        savedAt: new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })
+      };
+
+      state.album.unshift(entry);
+      try {
+        localStorage.setItem(STORAGE_KEYS.ALBUM, JSON.stringify(state.album));
+        updateAlbumBadges();
+        showToast(`'${entry.name}' 친구가 우리 반 앨범에 저장되었어요! 📂`, 'success');
+      } catch (e) {
+        state.album.shift();
+        showToast('브라우저 저장 공간이 부족합니다. 앨범에서 오래된 카드를 정리해 주세요.', 'error');
+      }
+    }
+
+    function renderAlbumGrid() {
+      els.albumGrid.innerHTML = '';
+      if (state.album.length === 0) {
+        els.albumGrid.innerHTML = `
+          <div class="col-span-full py-16 text-center text-slate-400">
+            <div class="text-6xl mb-3">📖</div>
+            <p class="font-jua text-2xl text-slate-500 mb-1">아직 저장된 친구가 없어요</p>
+            <p class="text-sm">사진을 찍고 교사 메뉴의 [우리 반 앨범에 저장] 버튼을 눌러보세요!</p>
+          </div>
+        `;
+        return;
+      }
+
+      state.album.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl border-2 border-amber-100 transition flex flex-col cursor-pointer group';
+        
+        const photoHtml = item.capturedDataUrl
+          ? `<img src="${item.capturedDataUrl}" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">`
+          : `<div class="w-full h-full bg-slate-100 flex items-center justify-center text-4xl text-slate-300">😊</div>`;
+
+        card.innerHTML = `
+          <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
+            ${photoHtml}
+            <button data-delete-id="${item.id}" class="delete-album-item absolute top-2.5 right-2.5 w-9 h-9 rounded-full bg-slate-900/70 hover:bg-rose-500 text-white font-bold text-sm flex items-center justify-center transition shadow">
+              ✕
+            </button>
+          </div>
+          <div class="p-4 flex-1 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-jua text-2xl text-slate-800">${escapeHtml(item.name)}</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${item.gender === '여자' ? 'bg-pink-100 text-pink-700' : 'bg-sky-100 text-sky-700'}">
+                ${item.gender || '미선택'}
+              </span>
+            </div>
+            <div class="text-xs font-bold text-slate-500">
+              ${escapeHtml(item.school || '')} ${item.grade ? item.grade + '학년' : ''} ${item.classNum ? item.classNum + '반' : ''}
+            </div>
+            <div class="text-xs text-pink-600 font-medium truncate mt-1">
+              ❤️ ${item.selectedLikes?.length ? escapeHtml(item.selectedLikes.join(', ')) : '좋아하는 것 미선택'}
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.delete-album-item')) return;
+          els.albumModal.classList.add('hidden');
+          openPresentModal(item);
+        });
+
+        card.querySelector('.delete-album-item').addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.album = state.album.filter(a => a.id !== item.id);
+          localStorage.setItem(STORAGE_KEYS.ALBUM, JSON.stringify(state.album));
+          updateAlbumBadges();
+          renderAlbumGrid();
+          showToast('앨범에서 삭제되었습니다.', 'info');
+        });
+
+        els.albumGrid.appendChild(card);
+      });
+    }
+
+    // 다음 친구 (학급 정보 유지하고 나머지 초기화 + 자동으로 1단계 이동)
+    function resetForNextStudent() {
+      stopSpeech();
+      state.name = '';
+      state.gender = '';
+      state.selectedLikes = [];
+      state.activeLineIndex = 0;
+      els.inputName.value = '';
+      els.inputCustomLike.value = '';
+
+      document.querySelectorAll('.gender-btn').forEach(btn => {
+        btn.classList.remove('bg-sky-100', 'border-sky-400', 'text-sky-900', 'bg-pink-100', 'border-pink-400', 'text-pink-900', 'ring-2', 'ring-sky-200', 'ring-pink-200');
+        btn.classList.add('bg-slate-50', 'border-slate-200', 'text-slate-700');
+      });
+
+      retakePhoto();
+      renderLikesGrid();
+      goToStep(1);
+      showToast('다음 친구 차례예요! 학급 정보는 그대로 유지됩니다 ✨', 'info');
+    }
+
+    // ==========================================
+    // 11. 이벤트 바인딩 & 초기화
+    // ==========================================
+    function initEvents() {
+      // 교사 메뉴 토글
+      els.btnToggleTeacherMenu.addEventListener('click', () => {
+        const isCurrentlyHidden = els.teacherMenuPanel.classList.contains('hidden');
+        setTeacherMenuOpen(isCurrentlyHidden);
+      });
+      els.btnCloseTeacherMenu.addEventListener('click', () => setTeacherMenuOpen(false));
+
+      // 상단 스텝 네비게이션 클릭
+      document.querySelectorAll('.step-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => goToStep(Number(btn.dataset.step)));
+      });
+
+      // 하단 단계 이동 버튼
+      document.getElementById('btnStep1Next').addEventListener('click', () => goToStep(2));
+      document.getElementById('btnStep2Prev').addEventListener('click', () => goToStep(1));
+      document.getElementById('btnStep2Next').addEventListener('click', () => goToStep(3));
+      document.getElementById('btnStep3Prev').addEventListener('click', () => goToStep(2));
+
+      // 카메라 버튼들
+      document.getElementById('btnStartCameraBig').addEventListener('click', () => startCamera(els.cameraSelect.value || null));
+      els.btnToggleCamera.addEventListener('click', () => {
+        if (state.isCameraOn) stopCamera();
+        else startCamera(els.cameraSelect.value || null);
+      });
+      document.getElementById('btnMirrorToggle').addEventListener('click', () => {
+        state.isMirrored = !state.isMirrored;
+        els.video.classList.toggle('mirror-x', state.isMirrored);
+        showToast(state.isMirrored ? '좌우 반전 켜짐' : '좌우 반전 꺼짐', 'info');
+      });
+      els.cameraSelect.addEventListener('change', () => {
+        if (state.isCameraOn) startCamera(els.cameraSelect.value);
+      });
+
+      // 사진 불러오기
+      document.getElementById('btnUploadPhotoBig').addEventListener('click', () => els.photoFileInput.click());
+      document.getElementById('btnUploadPhotoSmall').addEventListener('click', () => els.photoFileInput.click());
+      els.photoFileInput.addEventListener('change', handlePhotoFileUpload);
+
+      // 셔터 & 다시 찍기
+      els.btnShutter.addEventListener('click', handleShutterClick);
+      els.btnRetakeOverlay.addEventListener('click', retakePhoto);
+
+      // 랜덤 포즈 뽑기
+      document.getElementById('btnRandomPose').addEventListener('click', () => {
+        const current = els.poseMissionText.textContent.trim();
+        let next = current;
+        while (next === current) {
+          next = POSE_MISSIONS[Math.floor(Math.random() * POSE_MISSIONS.length)];
+        }
+        els.poseMissionText.textContent = next;
+        playBeepSound(true);
+      });
+
+      // 타이머 버튼
+      document.querySelectorAll('.timer-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedTimer = Number(btn.dataset.timer);
+          document.querySelectorAll('.timer-btn').forEach(b => {
+            const active = Number(b.dataset.timer) === state.selectedTimer;
+            b.className = `timer-btn flex-1 py-2 px-2 rounded-xl font-bold text-sm transition ${
+              active ? 'bg-pink-500 text-white shadow-sm' : 'text-slate-600 hover:bg-white/60'
+            }`;
+          });
+        });
+      });
+
+      // 프레임 버튼
+      document.querySelectorAll('.frame-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyFrame(btn.dataset.frame));
+      });
+
+      // 인적사항 입력
+      els.inputName.addEventListener('input', (e) => { state.name = e.target.value; });
+      els.inputSchool.addEventListener('input', (e) => { state.school = e.target.value; });
+      els.inputGrade.addEventListener('input', (e) => { state.grade = e.target.value; });
+      els.inputClassNum.addEventListener('input', (e) => { state.classNum = e.target.value; });
+
+      // 성별 버튼
+      document.querySelectorAll('.gender-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.gender = btn.dataset.gender;
+          document.querySelectorAll('.gender-btn').forEach(b => {
+            const isSel = b.dataset.gender === state.gender;
+            b.classList.remove('bg-sky-100', 'border-sky-400', 'text-sky-900', 'bg-pink-100', 'border-pink-400', 'text-pink-900', 'ring-2', 'ring-sky-200', 'ring-pink-200', 'bg-slate-50', 'border-slate-200', 'text-slate-700');
+            if (isSel) {
+              if (state.gender === '남자') b.classList.add('bg-sky-100', 'border-sky-400', 'text-sky-900', 'ring-2', 'ring-sky-200');
+              else b.classList.add('bg-pink-100', 'border-pink-400', 'text-pink-900', 'ring-2', 'ring-pink-200');
+            } else {
+              b.classList.add('bg-slate-50', 'border-slate-200', 'text-slate-700');
+            }
+          });
+        });
+      });
+
+      // 좋아하는 것 직접 추가
+      document.getElementById('btnAddCustomLike').addEventListener('click', addCustomLike);
+      els.inputCustomLike.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') addCustomLike();
+      });
+
+      // TTS 속도 토글 (교사 메뉴 안)
+      document.querySelectorAll('.tts-rate-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.ttsRate = Number(btn.dataset.rate);
+          document.querySelectorAll('.tts-rate-btn').forEach(b => {
+            const active = Number(b.dataset.rate) === state.ttsRate;
+            b.className = `tts-rate-btn px-2.5 py-1 rounded-lg text-xs font-bold transition ${
+              active ? 'bg-emerald-500 text-white shadow-sm' : 'text-slate-300 hover:text-white'
+            }`;
+          });
+        });
+      });
+
+      // 3단계 한 줄씩 읽기 컨트롤
+      els.btnStep3PrevLine.addEventListener('click', () => {
+        if (state.activeLineIndex > 0) selectAndSpeakLine(state.activeLineIndex - 1, state, false);
+      });
+      els.btnStep3SpeakLine.addEventListener('click', () => {
+        selectAndSpeakLine(state.activeLineIndex, state, false);
+      });
+      els.btnStep3NextLine.addEventListener('click', () => {
+        if (state.activeLineIndex < 3) selectAndSpeakLine(state.activeLineIndex + 1, state, false);
+      });
+      els.btnStep3SpeakAll.addEventListener('click', () => toggleSpeakAllLines(state));
+
+      // 전체화면 발표 열기 & 저장 버튼
+      document.getElementById('btnOpenPresentModal').addEventListener('click', () => openPresentModal(state));
+      document.getElementById('btnDownloadPNG').addEventListener('click', downloadCardPNG);
+      document.getElementById('btnSaveToAlbum').addEventListener('click', saveCurrentToAlbum);
+
+      // 교사 메뉴 모달/초기화 버튼
+      document.getElementById('btnOpenClassModal').addEventListener('click', () => {
+        els.settingSchool.value = state.school;
+        els.settingGrade.value = state.grade;
+        els.settingClassNum.value = state.classNum;
+        els.classSettingsModal.classList.remove('hidden');
+      });
+      document.getElementById('btnSaveClassSettings').addEventListener('click', saveClassSettings);
+
+      document.getElementById('btnOpenAlbumModal').addEventListener('click', () => {
+        els.clearAlbumConfirmBar.classList.add('hidden');
+        renderAlbumGrid();
+        els.albumModal.classList.remove('hidden');
+      });
+
+      document.getElementById('btnResetStudent').addEventListener('click', resetForNextStudent);
+
+      // 모달 닫기 공통
+      document.querySelectorAll('.close-modal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          els.classSettingsModal.classList.add('hidden');
+          els.albumModal.classList.add('hidden');
+        });
+      });
+
+      // 전체화면 발표 모달 컨트롤
+      document.getElementById('btnClosePresentModal').addEventListener('click', () => {
+        stopSpeech();
+        els.presentModal.classList.add('hidden');
+      });
+      els.btnPresentPrevLine.addEventListener('click', () => {
+        if (state.activeLineIndex > 0) selectAndSpeakLine(state.activeLineIndex - 1, state.presentingData || state, true);
+      });
+      els.btnPresentSpeakLine.addEventListener('click', () => {
+        selectAndSpeakLine(state.activeLineIndex, state.presentingData || state, true);
+      });
+      els.btnPresentNextLine.addEventListener('click', () => {
+        if (state.activeLineIndex < 3) selectAndSpeakLine(state.activeLineIndex + 1, state.presentingData || state, true);
+      });
+      els.btnPresentSpeakAll.addEventListener('click', () => toggleSpeakAllLines(state.presentingData || state));
+      document.getElementById('btnPresentClap').addEventListener('click', launchConfetti);
+
+      // 앨범 전체 비우기 확인
+      document.getElementById('btnClearAlbumAsk').addEventListener('click', () => {
+        if (state.album.length === 0) return;
+        els.clearAlbumConfirmBar.classList.remove('hidden');
+      });
+      document.getElementById('btnClearAlbumCancel').addEventListener('click', () => {
+        els.clearAlbumConfirmBar.classList.add('hidden');
+      });
+      document.getElementById('btnClearAlbumConfirm').addEventListener('click', () => {
+        state.album = [];
+        localStorage.removeItem(STORAGE_KEYS.ALBUM);
+        els.clearAlbumConfirmBar.classList.add('hidden');
+        updateAlbumBadges();
+        renderAlbumGrid();
+        showToast('우리 반 앨범을 모두 비웠습니다.', 'info');
+      });
+    }
+
+    // 앱 시작
+    window.addEventListener('DOMContentLoaded', () => {
+      loadClassSettings();
+      loadAlbum();
+      renderLikesGrid();
+      applyFrame('basic');
+      initEvents();
+      loadCameraDevices();
+      goToStep(1);
+    });
+  </script>
 </body>
 </html>
